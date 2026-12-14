@@ -3,137 +3,238 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Guía digital para planificar la Romería de la Virgen del Cisne, de El Cisne a Loja.">
+  <meta name="theme-color" content="#15284b">
   <title>Romería del Cisne · Guía del peregrino</title>
-  <!-- Librería Leaflet para el mapa (necesita internet) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2315284b'/%3E%3Cpath d='M5 24l8-12 5 7 3-4 6 9z' fill='%23d4a446'/%3E%3Ccircle cx='22' cy='9' r='3' fill='%23d4a446'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
 
-  <header class="cabecera">
+  <!-- íconos -->
+  <svg class="oculto" aria-hidden="true">
+    <symbol id="i-mapa" viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="i-lista" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+    <symbol id="i-telefono" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-gota" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></symbol>
+    <symbol id="i-medico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></symbol>
+    <symbol id="i-descanso" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></symbol>
+    <symbol id="i-persona" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-luna" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol>
+    <symbol id="i-imprimir" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+    <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+    <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+    <symbol id="i-pendiente" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  </svg>
+
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="portada">
     <div class="contenedor">
-      <h1>Romería del Cisne</h1>
-      <p>Guía del peregrino: de El Cisne a Loja</p>
-      <div id="resumen" class="resumen"></div>
+      <div class="marca">
+        <svg class="marca-logo" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8"/>
+          <path d="M5 24l8-12 5 7 3-4 6 9z"/>
+          <circle cx="22" cy="9" r="3"/>
+        </svg>
+        <div>
+          <span class="marca-nombre">Romería del Cisne</span>
+          <span class="marca-sub">Guía del peregrino</span>
+        </div>
+      </div>
+
+      <div class="portada-texto">
+        <p class="sobretitulo">Loja, Ecuador · 17 al 20 de agosto</p>
+        <h1>Planifica tu caminata de El Cisne a Loja</h1>
+        <p class="portada-lead">Ruta, puntos de servicio, tiempos estimados y recomendaciones para recorrer los 70 km de la romería con seguridad.</p>
+      </div>
+
+      <dl id="resumen" class="indicadores" aria-label="Resumen de la romería"></dl>
     </div>
+    <svg class="portada-montanas" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 120V70l120-38 140 50 170-62 160 56 150-34 170 46 190-60 170 52 170-28v118z"/>
+    </svg>
   </header>
 
-  <!-- Menú de navegación: cada botón muestra una sección -->
-  <nav class="menu">
-    <div class="contenedor">
-      <button class="activo" data-seccion="ruta">Ruta</button>
-      <button data-seccion="servicios">Puntos de servicio</button>
-      <button data-seccion="planificador">Planificador</button>
-      <button data-seccion="recomendaciones">Recomendaciones</button>
-      <button data-seccion="emergencias">Emergencias</button>
+  <nav class="navegacion" aria-label="Secciones">
+    <div class="contenedor" role="tablist">
+      <button role="tab" id="tab-ruta" aria-controls="ruta" data-seccion="ruta">
+        <svg class="icono"><use href="#i-mapa"/></svg>Ruta
+      </button>
+      <button role="tab" id="tab-servicios" aria-controls="servicios" data-seccion="servicios">
+        <svg class="icono"><use href="#i-pin"/></svg>Servicios
+      </button>
+      <button role="tab" id="tab-planificador" aria-controls="planificador" data-seccion="planificador">
+        <svg class="icono"><use href="#i-reloj"/></svg>Planificador
+      </button>
+      <button role="tab" id="tab-recomendaciones" aria-controls="recomendaciones" data-seccion="recomendaciones">
+        <svg class="icono"><use href="#i-lista"/></svg>Preparación
+      </button>
+      <button role="tab" id="tab-emergencias" aria-controls="emergencias" data-seccion="emergencias">
+        <svg class="icono"><use href="#i-alerta"/></svg>Emergencias
+      </button>
     </div>
   </nav>
 
-  <main class="contenedor">
+  <main id="contenido" class="contenedor">
 
-    <!-- 1. Ruta e itinerario -->
-    <section id="ruta" class="seccion activa">
-      <h2>Ruta e itinerario</h2>
-      <p class="aviso">Fechas, distancias y ubicaciones referenciales. Confirma siempre el itinerario oficial de cada año.</p>
-      <div id="mapa"></div>
-      <ol id="lista-etapas" class="etapas"></ol>
+    <!-- ruta -->
+    <section id="ruta" class="seccion" role="tabpanel" aria-labelledby="tab-ruta">
+      <header class="seccion-cabecera">
+        <span class="sobretitulo">01 · Ruta</span>
+        <h2>Ruta e itinerario</h2>
+        <p>Recorrido de cuatro etapas desde el santuario de El Cisne hasta la Catedral de Loja. Selecciona una etapa para ubicarla en el mapa.</p>
+      </header>
+
+      <div class="nota">
+        <svg class="icono"><use href="#i-info"/></svg>
+        <p>Fechas, distancias y ubicaciones referenciales. Confirma el itinerario oficial que se publica cada año.</p>
+      </div>
+
+      <div class="ruta-grid">
+        <div class="panel panel-mapa">
+          <div id="mapa" aria-label="Mapa de la ruta"></div>
+        </div>
+        <ol id="lista-etapas" class="linea-tiempo"></ol>
+      </div>
     </section>
 
-    <!-- 2. Puntos de servicio -->
-    <section id="servicios" class="seccion">
-      <h2>Puntos de servicio</h2>
-      <div class="filtros">
-        <label>Tipo
+    <!-- servicios -->
+    <section id="servicios" class="seccion" role="tabpanel" aria-labelledby="tab-servicios" hidden>
+      <header class="seccion-cabecera">
+        <span class="sobretitulo">02 · Servicios</span>
+        <h2>Puntos de servicio</h2>
+        <p>Hidratación, atención médica, zonas de descanso y baños a lo largo del recorrido, ordenados por kilómetro.</p>
+      </header>
+
+      <form class="panel barra-filtros" id="form-filtros" role="search">
+        <label class="campo campo-busqueda">
+          <span class="campo-etiqueta">Buscar</span>
+          <span class="campo-con-icono">
+            <svg class="icono"><use href="#i-buscar"/></svg>
+            <input id="filtro-texto" type="search" placeholder="Ej.: Catamayo, ampollas…" autocomplete="off">
+          </span>
+        </label>
+        <label class="campo">
+          <span class="campo-etiqueta">Tipo</span>
           <select id="filtro-tipo"></select>
         </label>
-        <label>Etapa
+        <label class="campo">
+          <span class="campo-etiqueta">Etapa</span>
           <select id="filtro-etapa"></select>
         </label>
-        <label class="crece">Buscar
-          <input id="filtro-texto" type="search" placeholder="Ej.: Catamayo, ampollas…">
-        </label>
-      </div>
-      <p id="contador-servicios" class="contador"></p>
-      <div id="lista-servicios" class="tarjetas"></div>
+        <button class="boton boton-secundario" type="reset">Limpiar</button>
+      </form>
+
+      <p id="contador-servicios" class="contador" aria-live="polite"></p>
+      <div id="lista-servicios" class="rejilla"></div>
     </section>
 
-    <!-- 3. Planificador de caminata -->
-    <section id="planificador" class="seccion">
-      <h2>Planificador de caminata</h2>
-      <p>Calcula cuánto te tomará cada etapa, a qué hora llegarías y cuánta agua llevar.</p>
-      <form id="form-plan" class="formulario">
-        <label>Empiezo en
+    <!-- planificador -->
+    <section id="planificador" class="seccion" role="tabpanel" aria-labelledby="tab-planificador" hidden>
+      <header class="seccion-cabecera">
+        <span class="sobretitulo">03 · Planificador</span>
+        <h2>Planificador de caminata</h2>
+        <p>Estima el tiempo de cada etapa, la hora de llegada y el agua necesaria según tu ritmo y hora de salida.</p>
+      </header>
+
+      <form id="form-plan" class="panel formulario-plan">
+        <label class="campo">
+          <span class="campo-etiqueta">Etapa de inicio</span>
           <select id="plan-etapa"></select>
         </label>
-        <label>Mi ritmo
+        <label class="campo">
+          <span class="campo-etiqueta">Ritmo de caminata</span>
           <select id="plan-ritmo">
-            <option value="3">Tranquilo (3 km/h)</option>
-            <option value="4" selected>Normal (4 km/h)</option>
-            <option value="5">Rápido (5 km/h)</option>
+            <option value="3">Tranquilo · 3 km/h</option>
+            <option value="4" selected>Moderado · 4 km/h</option>
+            <option value="5">Rápido · 5 km/h</option>
           </select>
         </label>
-        <label>Hora de salida cada día
+        <label class="campo">
+          <span class="campo-etiqueta">Hora de salida diaria</span>
           <input id="plan-hora" type="time" value="05:00" required>
         </label>
-        <button class="boton" type="submit">Calcular</button>
+        <button class="boton" type="submit">Calcular plan</button>
       </form>
-      <div id="resultado-plan"></div>
+
+      <div id="resultado-plan" aria-live="polite"></div>
+
+      <p class="metodo">
+        Supuestos del cálculo: un descanso de 15 minutos cada 5 km, factor de 1,1 en etapas de dificultad media y 1,3 en dificultad alta,
+        0,5 L de agua por hora de caminata (más 0,5 L en la subida) y llegada nocturna a partir de las 18:30.
+      </p>
     </section>
 
-    <!-- 4. Recomendaciones y lista de verificación -->
-    <section id="recomendaciones" class="seccion">
-      <h2>¿Qué llevar?</h2>
-      <p>Marca lo que ya tienes listo. Tu avance se guarda en este navegador.</p>
-      <div class="progreso">
-        <div class="barra"><span id="barra-checklist"></span></div>
-        <span id="texto-checklist"></span>
-      </div>
-      <div id="lista-checklist" class="checklist"></div>
+    <!-- preparación -->
+    <section id="recomendaciones" class="seccion" role="tabpanel" aria-labelledby="tab-recomendaciones" hidden>
+      <header class="seccion-cabecera">
+        <span class="sobretitulo">04 · Preparación</span>
+        <h2>Antes, durante y después</h2>
+        <p>Marca lo que ya tienes listo; tu avance se guarda en este navegador.</p>
+      </header>
 
-      <h2 class="separado">Recomendaciones</h2>
-      <div id="lista-recomendaciones" class="tarjetas"></div>
-    </section>
-
-    <!-- 5. Emergencias -->
-    <section id="emergencias" class="seccion">
-      <h2>Emergencias</h2>
-      <div class="emergencia">
-        <div>
-          <strong>ECU 911</strong>
-          <p>Policía, bomberos y ambulancias en todo el país.</p>
+      <div class="preparacion-grid">
+        <div class="panel">
+          <div class="panel-cabecera">
+            <h3>Lista de verificación</h3>
+            <span id="texto-checklist" class="etiqueta"></span>
+          </div>
+          <div class="progreso" role="progressbar" aria-label="Avance de la lista" aria-valuemin="0" aria-valuemax="100" id="progreso-checklist">
+            <span id="barra-checklist"></span>
+          </div>
+          <div id="lista-checklist" class="checklist"></div>
         </div>
-        <a class="boton boton-rojo" href="tel:911">Llamar al 911</a>
+
+        <div id="lista-recomendaciones" class="recomendaciones"></div>
+      </div>
+    </section>
+
+    <!-- emergencias -->
+    <section id="emergencias" class="seccion" role="tabpanel" aria-labelledby="tab-emergencias" hidden>
+      <header class="seccion-cabecera">
+        <span class="sobretitulo">05 · Emergencias</span>
+        <h2>Emergencias</h2>
+        <p>Ante cualquier situación de riesgo, llama primero al ECU 911 y acude al puesto médico más cercano.</p>
+      </header>
+
+      <div class="emergencia">
+        <div class="emergencia-icono"><svg class="icono"><use href="#i-telefono"/></svg></div>
+        <div class="emergencia-texto">
+          <strong>ECU 911</strong>
+          <p>Servicio integrado de seguridad: policía, bomberos y ambulancias en todo el país.</p>
+        </div>
+        <a class="boton boton-peligro" href="tel:911">Llamar al 911</a>
       </div>
 
-      <h3>¿Qué hacer si…?</h3>
-      <div class="tarjetas">
-        <article class="tarjeta">
-          <h4>Alguien se desmaya o se marea</h4>
-          <p>Llévalo a la sombra, acuéstalo con las piernas elevadas y dale agua a sorbos si está consciente. Busca el puesto médico más cercano.</p>
-        </article>
-        <article class="tarjeta">
-          <h4>Hay señales de insolación</h4>
-          <p>Piel muy caliente, dolor de cabeza o confusión: lleva a la persona a la sombra, refréscala con paños húmedos y pide ayuda.</p>
-        </article>
-        <article class="tarjeta">
-          <h4>Te salen ampollas</h4>
-          <p>No las revientes. Límpialas, cúbrelas con una curita y cambia de medias si están mojadas.</p>
-        </article>
-        <article class="tarjeta">
-          <h4>Te separas de tu grupo</h4>
-          <p>Quédate en un punto de servicio visible, llama a tu grupo y, si no los encuentras, pide ayuda al personal del puesto.</p>
-        </article>
-      </div>
+      <h3 class="subtitulo">¿Qué hacer si…?</h3>
+      <div id="lista-protocolos" class="rejilla"></div>
     </section>
 
   </main>
 
-  <footer>
-    Proyecto integrador · Datos referenciales con fines académicos
+  <footer class="pie">
+    <div class="contenedor pie-grid">
+      <div>
+        <span class="marca-nombre">Romería del Cisne · Guía del peregrino</span>
+        <p>Proyecto integrador. Los datos son referenciales y tienen fines académicos.</p>
+      </div>
+      <p class="pie-creditos">HTML5 · CSS3 · JavaScript<br>Mapa: Leaflet y Esri World Topo</p>
+    </div>
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="js/datos.js"></script>
+  <script src="js/trazado.js"></script>
+  <script src="js/calculos.js"></script>
+  <script src="js/almacenamiento.js"></script>
+  <script src="js/interfaz.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

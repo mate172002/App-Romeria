@@ -83,25 +83,46 @@ flowchart TB
     subgraph Presentacion["Capa de presentación"]
         HTML["index.html<br/>estructura de la página"]
         CSS["css/estilos.css<br/>apariencia"]
+        UI["js/interfaz.js<br/>dibujo de las secciones"]
     end
 
     subgraph Logica["Capa de lógica"]
-        APP["js/app.js<br/>cálculos e interfaz"]
+        APP["js/app.js<br/>navegación e inicio"]
+        CALC["js/calculos.js<br/>funciones puras"]
     end
 
     subgraph Datos["Capa de datos"]
         DATOS["js/datos.js<br/>etapas, servicios, recomendaciones"]
+        TRAZ["js/trazado.js<br/>recorrido por los caminos"]
+        ALM["js/almacenamiento.js"]
         LS[("localStorage<br/>lista de verificación")]
     end
 
     subgraph Externos["Servicios externos"]
-        MAP["Leaflet + OpenStreetMap<br/>mapa"]
+        MAP["Leaflet + Esri World Topo<br/>mapa"]
     end
+
+    PR["pruebas/<br/>pruebas unitarias"]
 
     U --> HTML
     HTML --> CSS
     HTML --> APP
-    APP --> DATOS
-    APP <--> LS
-    APP --> MAP
+    APP --> UI
+    UI --> CALC
+    UI --> ALM
+    ALM <--> LS
+    CALC --> DATOS
+    UI --> DATOS
+    UI --> TRAZ
+    UI --> MAP
+    PR --> CALC
 ```
+
+| Archivo | Responsabilidad |
+|---|---|
+| `datos.js` | Datos fijos de la romería y valores de configuración. |
+| `trazado.js` | Coordenadas del recorrido real de cada etapa, para dibujar la ruta sobre los caminos. |
+| `calculos.js` | Cálculos sin acceso a la página; por eso se pueden probar por separado. |
+| `almacenamiento.js` | Leer y guardar la lista de verificación. |
+| `interfaz.js` | Generar el HTML de cada sección y responder a los formularios. |
+| `app.js` | Cambiar de sección y arrancar la aplicación. |

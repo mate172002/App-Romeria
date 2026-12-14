@@ -1,28 +1,18 @@
-/*
- * datos.js
- * Datos que usa la aplicación: etapas de la ruta, puntos de servicio,
- * lista de verificación y recomendaciones.
- *
- * IMPORTANTE: son datos REFERENCIALES preparados para el proyecto académico.
- * Las fechas, distancias, horarios y ubicaciones son aproximados y deben
- * verificarse con la información oficial que se publica cada año.
- */
-
-// Coordenadas aproximadas (latitud, longitud) de los lugares principales
+// coordenadas (lat, lng)
 const LUGARES = {
-  elCisne:   [-3.8506, -79.4256],
-  sanPedro:  [-3.9165, -79.3855],
-  catamayo:  [-3.9868, -79.3573],
-  laCola:    [-3.9907, -79.2640],
-  loja:      [-3.9963, -79.2012]
+  elCisne:   [-3.85091, -79.42671],
+  sanPedro:  [-3.94322, -79.43433],
+  catamayo:  [-3.9869, -79.35721],
+  laCola:    [-3.99022, -79.26413],
+  loja:      [-3.99621, -79.20092]
 };
 
-// Etapas de la romería, en orden
+// etapas
 const ETAPAS = [
   {
     id: 1,
     desde: "Santuario de El Cisne",
-    hasta: "San Pedro de la Bendición",
+    hasta: "San Pedro de la Bendita",
     fecha: "17 de agosto",
     distanciaKm: 20,
     dificultad: "media",
@@ -32,7 +22,7 @@ const ETAPAS = [
   },
   {
     id: 2,
-    desde: "San Pedro de la Bendición",
+    desde: "San Pedro de la Bendita",
     hasta: "Catamayo",
     fecha: "18 de agosto",
     distanciaKm: 17,
@@ -65,22 +55,22 @@ const ETAPAS = [
   }
 ];
 
-// Tipos de punto de servicio: nombre visible y color en el mapa
+// tipos de servicio y su color
 const TIPOS_SERVICIO = {
-  hidratacion: { nombre: "Hidratación", color: "#2b7bb9" },
-  medico:      { nombre: "Atención médica", color: "#c0392b" },
-  descanso:    { nombre: "Descanso", color: "#2e8b57" },
-  banos:       { nombre: "Baños", color: "#7d5ba6" }
+  hidratacion: { nombre: "Hidratación",     color: "#2468a8", icono: "i-gota" },
+  medico:      { nombre: "Atención médica", color: "#b42318", icono: "i-medico" },
+  descanso:    { nombre: "Descanso",        color: "#1f7a4d", icono: "i-descanso" },
+  banos:       { nombre: "Baños",           color: "#6941a8", icono: "i-persona" }
 };
 
-// Puntos de servicio. "km" es la distancia desde El Cisne.
+// servicios (km desde El Cisne)
 const SERVICIOS = [
   { id: 1,  nombre: "Carpa de primeros auxilios del santuario", tipo: "medico",      etapa: 1, km: 0,  horario: "Desde las 03:00", descripcion: "Atención de primeros auxilios antes de la salida." },
   { id: 2,  nombre: "Hidratación salida del santuario",         tipo: "hidratacion", etapa: 1, km: 1,  horario: "03:00 - 09:00",   descripcion: "Entrega de agua y bebidas hidratantes." },
   { id: 3,  nombre: "Hidratación km 8",                         tipo: "hidratacion", etapa: 1, km: 8,  horario: "05:00 - 13:00",   descripcion: "Agua y frutas para los peregrinos." },
   { id: 4,  nombre: "Zona de descanso km 12",                   tipo: "descanso",    etapa: 1, km: 12, horario: "Todo el día",     descripcion: "Espacio con sombra para descansar y estirar." },
-  { id: 5,  nombre: "Puesto médico San Pedro de la Bendición",  tipo: "medico",      etapa: 1, km: 20, horario: "24 horas",        descripcion: "Curación de ampollas, control de presión y primeros auxilios." },
-  { id: 6,  nombre: "Baños San Pedro de la Bendición",          tipo: "banos",       etapa: 1, km: 20, horario: "Todo el día",     descripcion: "Baños públicos cerca de la iglesia." },
+  { id: 5,  nombre: "Puesto médico San Pedro de la Bendita",    tipo: "medico",      etapa: 1, km: 20, horario: "24 horas",        descripcion: "Curación de ampollas, control de presión y primeros auxilios." },
+  { id: 6,  nombre: "Baños San Pedro de la Bendita",            tipo: "banos",       etapa: 1, km: 20, horario: "Todo el día",     descripcion: "Baños públicos cerca de la iglesia." },
   { id: 7,  nombre: "Hidratación km 27",                        tipo: "hidratacion", etapa: 2, km: 27, horario: "06:00 - 15:00",   descripcion: "Agua y bebidas hidratantes. Tramo caluroso." },
   { id: 8,  nombre: "Zona de sombra km 31",                     tipo: "descanso",    etapa: 2, km: 31, horario: "Todo el día",     descripcion: "Carpas con sombra para protegerse del sol." },
   { id: 9,  nombre: "Centro de salud de Catamayo",              tipo: "medico",      etapa: 2, km: 37, horario: "24 horas",        descripcion: "Atención médica y casos que necesitan traslado." },
@@ -94,7 +84,7 @@ const SERVICIOS = [
   { id: 17, nombre: "Baños y descanso parque central de Loja",  tipo: "banos",       etapa: 4, km: 70, horario: "Todo el día",     descripcion: "Punto de llegada frente a la Catedral." }
 ];
 
-// Lista de verificación: lo que conviene llevar
+// qué llevar
 const CHECKLIST = [
   { id: "agua",      texto: "Al menos 2 litros de agua" },
   { id: "zapatos",   texto: "Zapatos cómodos y ya usados (no nuevos)" },
@@ -110,7 +100,7 @@ const CHECKLIST = [
   { id: "dinero",    texto: "Dinero en efectivo y en sencillo" }
 ];
 
-// Recomendaciones agrupadas por momento
+// recomendaciones
 const RECOMENDACIONES = [
   {
     momento: "Antes de salir",
@@ -142,10 +132,50 @@ const RECOMENDACIONES = [
   }
 ];
 
-// Valores que usa el planificador de caminata
-const CONFIG = {
-  descansoCadaKm: 5,        // se recomienda un descanso cada 5 km
-  minutosPorDescanso: 15,   // duración de cada descanso
-  litrosPorHora: 0.5,       // agua recomendada por hora caminando
-  horaNocturna: 18 * 60 + 30 // desde las 18:30 se considera de noche
-};
+// qué hacer en casos comunes
+const PROTOCOLOS = [
+  {
+    titulo: "Alguien se desmaya o se marea",
+    pasos: [
+      "Llévalo a la sombra y acuéstalo con las piernas elevadas.",
+      "Si está consciente, dale agua a sorbos.",
+      "Busca el puesto médico más cercano."
+    ]
+  },
+  {
+    titulo: "Hay señales de insolación",
+    pasos: [
+      "Piel muy caliente, dolor de cabeza o confusión son señales de alerta.",
+      "Lleva a la persona a la sombra y refréscala con paños húmedos.",
+      "Llama al 911 si no mejora en pocos minutos."
+    ]
+  },
+  {
+    titulo: "Te salen ampollas",
+    pasos: [
+      "No las revientes.",
+      "Límpialas y cúbrelas con una curita.",
+      "Cambia de medias si están mojadas."
+    ]
+  },
+  {
+    titulo: "Te separas de tu grupo",
+    pasos: [
+      "Quédate en un punto de servicio visible.",
+      "Llama a tu grupo y acuerden dónde encontrarse.",
+      "Si no los encuentras, pide ayuda al personal del puesto."
+    ]
+  }
+];
+
+// valores del planificador
+const CONFIG = Object.freeze({
+  descansoCadaKm: 5,          // km
+  minutosPorDescanso: 15,     // min
+  litrosPorHora: 0.5,         // litros
+  litrosExtraSubida: 0.5,     // litros
+  horaNocturna: 18 * 60 + 30, // 18:30
+  horasMaximasPorEtapa: 8,
+  inicioRomeria: { mes: 7, dia: 17 }, // 7 = agosto
+  finRomeria: { mes: 7, dia: 20 }
+});

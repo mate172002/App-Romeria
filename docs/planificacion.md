@@ -43,8 +43,9 @@ Desarrollar una aplicación web que reúna en un solo lugar la información de l
 | Contenido | Dónde se aplica |
 |---|---|
 | Diagramas de funcionalidad | Casos de uso y diagrama de flujo en `docs/diagramas.md`. |
-| Arquitectura de software | Separación en presentación (`index.html`, `estilos.css`), lógica (`app.js`) y datos (`datos.js`). |
+| Arquitectura de software | Separación en presentación (`index.html`, `estilos.css`, `interfaz.js`), lógica (`calculos.js`, `app.js`) y datos (`datos.js`, `almacenamiento.js`). |
 | Herramientas de desarrollo | Git y GitHub para el control de versiones. |
 | Estructuras condicionales | `if`, `switch` y operador ternario en `factorDificultad`, `calcularEtapa`, `generarAvisos` y `diasParaLaRomeria`. |
 | Estructuras repetitivas | `for` en `contarDescansos`, `while` en `minutosAHora`, `forEach` al recorrer etapas y servicios. |
-| Programación funcional | Funciones puras y `map`, `filter`, `reduce`, `some`, `find` en `calcularPlan`, `filtrarServicios` y los totales. |
+| Programación funcional | Funciones puras y `map`, `filter`, `reduce`, `some`, `find` en `calcularPlan`, `filtrarServicios` y `resumirPlan`. |
+| Pruebas | Pruebas unitarias de las funciones de `calculos.js` en `pruebas/`. |
