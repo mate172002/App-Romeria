@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Romería del Cisne · Guía del peregrino</title>
+  <!-- Librería Leaflet para el mapa (necesita internet) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <div class="contenedor">
+      <h1>Romería del Cisne</h1>
+      <p>Guía del peregrino: de El Cisne a Loja</p>
+      <div id="resumen" class="resumen"></div>
+    </div>
+  </header>
+
+  <!-- Menú de navegación: cada botón muestra una sección -->
+  <nav class="menu">
+    <div class="contenedor">
+      <button class="activo" data-seccion="ruta">Ruta</button>
+      <button data-seccion="servicios">Puntos de servicio</button>
+      <button data-seccion="planificador">Planificador</button>
+      <button data-seccion="recomendaciones">Recomendaciones</button>
+      <button data-seccion="emergencias">Emergencias</button>
+    </div>
+  </nav>
+
+  <main class="contenedor">
+
+    <!-- 1. Ruta e itinerario -->
+    <section id="ruta" class="seccion activa">
+      <h2>Ruta e itinerario</h2>
+      <p class="aviso">Fechas, distancias y ubicaciones referenciales. Confirma siempre el itinerario oficial de cada año.</p>
+      <div id="mapa"></div>
+      <ol id="lista-etapas" class="etapas"></ol>
+    </section>
+
+    <!-- 2. Puntos de servicio -->
+    <section id="servicios" class="seccion">
+      <h2>Puntos de servicio</h2>
+      <div class="filtros">
+        <label>Tipo
+          <select id="filtro-tipo"></select>
+        </label>
+        <label>Etapa
+          <select id="filtro-etapa"></select>
+        </label>
+        <label class="crece">Buscar
+          <input id="filtro-texto" type="search" placeholder="Ej.: Catamayo, ampollas…">
+        </label>
+      </div>
+      <p id="contador-servicios" class="contador"></p>
+      <div id="lista-servicios" class="tarjetas"></div>
+    </section>
+
+    <!-- 3. Planificador de caminata -->
+    <section id="planificador" class="seccion">
+      <h2>Planificador de caminata</h2>
+      <p>Calcula cuánto te tomará cada etapa, a qué hora llegarías y cuánta agua llevar.</p>
+      <form id="form-plan" class="formulario">
+        <label>Empiezo en
+          <select id="plan-etapa"></select>
+        </label>
+        <label>Mi ritmo
+          <select id="plan-ritmo">
+            <option value="3">Tranquilo (3 km/h)</option>
+            <option value="4" selected>Normal (4 km/h)</option>
+            <option value="5">Rápido (5 km/h)</option>
+          </select>
+        </label>
+        <label>Hora de salida cada día
+          <input id="plan-hora" type="time" value="05:00" required>
+        </label>
+        <button class="boton" type="submit">Calcular</button>
+      </form>
+      <div id="resultado-plan"></div>
+    </section>
+
+    <!-- 4. Recomendaciones y lista de verificación -->
+    <section id="recomendaciones" class="seccion">
+      <h2>¿Qué llevar?</h2>
+      <p>Marca lo que ya tienes listo. Tu avance se guarda en este navegador.</p>
+      <div class="progreso">
+        <div class="barra"><span id="barra-checklist"></span></div>
+        <span id="texto-checklist"></span>
+      </div>
+      <div id="lista-checklist" class="checklist"></div>
+
+      <h2 class="separado">Recomendaciones</h2>
+      <div id="lista-recomendaciones" class="tarjetas"></div>
+    </section>
+
+    <!-- 5. Emergencias -->
+    <section id="emergencias" class="seccion">
+      <h2>Emergencias</h2>
+      <div class="emergencia">
+        <div>
+          <strong>ECU 911</strong>
+          <p>Policía, bomberos y ambulancias en todo el país.</p>
+        </div>
+        <a class="boton boton-rojo" href="tel:911">Llamar al 911</a>
+      </div>
+
+      <h3>¿Qué hacer si…?</h3>
+      <div class="tarjetas">
+        <article class="tarjeta">
+          <h4>Alguien se desmaya o se marea</h4>
+          <p>Llévalo a la sombra, acuéstalo con las piernas elevadas y dale agua a sorbos si está consciente. Busca el puesto médico más cercano.</p>
+        </article>
+        <article class="tarjeta">
+          <h4>Hay señales de insolación</h4>
+          <p>Piel muy caliente, dolor de cabeza o confusión: lleva a la persona a la sombra, refréscala con paños húmedos y pide ayuda.</p>
+        </article>
+        <article class="tarjeta">
+          <h4>Te salen ampollas</h4>
+          <p>No las revientes. Límpialas, cúbrelas con una curita y cambia de medias si están mojadas.</p>
+        </article>
+        <article class="tarjeta">
+          <h4>Te separas de tu grupo</h4>
+          <p>Quédate en un punto de servicio visible, llama a tu grupo y, si no los encuentras, pide ayuda al personal del puesto.</p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Proyecto integrador · Datos referenciales con fines académicos
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/datos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
