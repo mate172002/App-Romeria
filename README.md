@@ -2,14 +2,6 @@
 
 Aplicación web que ayuda a los peregrinos de la Romería de la Virgen del Cisne (de El Cisne a Loja, Ecuador) a planificar y recorrer la caminata de forma más segura.
 
-## Integrantes
-
-- [Tu nombre completo]
-
-## Fecha
-
-[Fecha de entrega]
-
 ## Objetivo del sistema
 
 Reunir en un solo lugar la información que necesita un peregrino: la ruta y sus etapas, dónde encontrar agua, atención médica, baños y zonas de descanso, cuánto tiempo le tomará cada tramo y qué debe llevar. Así se reducen los riesgos de deshidratación, agotamiento y desorientación durante los aproximadamente 70 km del recorrido.
